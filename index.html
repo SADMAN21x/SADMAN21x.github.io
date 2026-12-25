@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khondker Sadman Hossain | Portfolio</title>
+  <meta name="description" content="e-Portfolio of Khondker Sadman Hossain — CSE Undergraduate at AIUB, Major in Computer Network & Minor in Data Science, Aspiring Network Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            warmblue: {
+              50: '#f4f8fc',
+              100: '#e8f1fa',
+              200: '#d0e3f5',
+              300: '#a9ceec',
+              400: '#78b1df',
+              500: '#4a90cc',
+              600: '#2f72b0',
+              700: '#245a8f',
+              800: '#204b75',
+              900: '#1d3e60',
+            },
+            amberwarm: {
+              100: '#fef3c7',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html {
+      scroll-padding-top: 6.5rem;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .warm-gradient-light {
+      background: radial-gradient(circle at 12% 18%, rgba(254, 243, 199, 0.55) 0%, transparent 45%),
+                  radial-gradient(circle at 88% 12%, rgba(208, 227, 245, 0.75) 0%, transparent 50%),
+                  linear-gradient(180deg, #f7faff 0%, #eef5fc 100%);
+    }
+    .dark .warm-gradient-dark {
+      background: radial-gradient(circle at 15% 15%, rgba(47, 114, 176, 0.18) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
+                  linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+    }
+    .nav-link.active {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+    .dark .nav-link.active {
+      background-color: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+    .section-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 dark:text-slate-100 warm-gradient-light dark:bg-slate-950 transition-colors duration-300">
+
+  <!-- Fixed Always-Visible Horizontal Navigation Bar (No Hamburger Menu) -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-warmblue-200/70 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between py-2.5 sm:py-3 gap-2">
+        <!-- Brand -->
+        <a href="#home" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white shrink-0">
+          Sadman<span class="text-warmblue-600 dark:text-sky-400">.</span>
+        </a>
+
+        <!-- Day / Night Toggle (Right on mobile & desktop) -->
+        <button id="themeToggle" aria-label="Toggle Day/Night Mode" class="order-2 md:order-3 inline-flex items-center justify-center w-9 h-9 rounded-xl border border-warmblue-200 dark:border-slate-700 bg-warmblue-50 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-warmblue-100 dark:hover:bg-slate-700 transition shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <!-- Always-visible Horizontal Nav Links -->
+        <nav aria-label="Primary Navigation" class="order-3 md:order-2 w-full md:w-auto overflow-x-auto no-scrollbar">
+          <div class="flex items-center md:justify-center gap-1.5 min-w-max py-0.5">
+            <a href="#home" data-section="home" class="nav-link active px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">Home</a>
+            <a href="#about" data-section="about" class="nav-link px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">About</a>
+            <a href="#skills" data-section="skills" class="nav-link px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">Skills</a>
+            <a href="#projects" data-section="projects" class="nav-link px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">Projects</a>
+            <a href="#experience" data-section="experience" class="nav-link px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">Experience</a>
+            <a href="#contact" data-section="contact" class="nav-link px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-warmblue-700 dark:hover:text-sky-300 transition whitespace-nowrap">Certificates & Contact</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 md:pt-24">
+
+    <!-- 1. HOME / HERO SECTION (Left: Name & Bio, Right: Profile Photo) -->
+    <section id="home" class="min-h-[calc(100vh-6rem)] flex items-center py-10 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-10 items-center">
+          <!-- Left Content -->
+          <div class="sm:col-span-7 text-left order-2 sm:order-1 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/90 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/40 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Aspiring Network Engineer
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-base sm:text-lg font-semibold text-warmblue-600 dark:text-sky-400">Hello, I'm</p>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Khondker Sadman Hossain
+              </h1>
+              <p class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">
+                BSc in Computer Science &amp; Engineering, AIUB •
+                <span class="font-bold text-warmblue-700 dark:text-sky-300">Major in Computer Network</span> •
+                <span class="font-bold text-amber-700 dark:text-amber-300">Minor in Data Science</span>
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              I am a CSE undergraduate at American International University-Bangladesh (expected graduation Fall 2027), passionate about <strong class="text-slate-900 dark:text-white">Computer Networking</strong>, <strong class="text-slate-900 dark:text-white">Deep Learning research</strong>, and campus event leadership — aiming to build a strong career as a <strong class="text-slate-900 dark:text-white">Network Engineer</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-warmblue-600 hover:bg-warmblue-700 text-white text-sm font-semibold shadow-sm transition">
+                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                Explore Projects
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-warmblue-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold transition">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Contact Me
+              </a>
+              <a href="https://github.com/SADMAN21x" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-warmblue-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-warmblue-600 dark:hover:text-sky-400 transition">
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/khondker-sadman-hossain-3769721ab" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-warmblue-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-warmblue-600 dark:hover:text-sky-400 transition">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Profile Photo -->
+          <div class="sm:col-span-5 flex justify-center sm:justify-end order-1 sm:order-2">
+            <div class="relative">
+              <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-warmblue-200 via-sky-100 to-amber-100 dark:from-sky-900/40 dark:via-slate-800 dark:to-amber-900/20 blur-md opacity-80"></div>
+              <div class="relative w-64 sm:w-full max-w-[300px] aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-white/85 dark:border-slate-700/80 bg-warmblue-100 dark:bg-slate-800">
+                <img src="assets/profile.jpg" alt="Khondker Sadman Hossain" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 sm:mt-14 text-center">
+          <a href="#about" class="inline-flex flex-col items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-warmblue-600 dark:hover:text-sky-400 transition">
+            <span>Scroll to explore</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & EDUCATION SECTION -->
+    <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 bg-white/60 dark:bg-slate-900/40 border-y border-warmblue-100 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-warmblue-600 dark:text-sky-400">Get to know me</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">About Me &amp; Education</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Bio Card -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="user-round" class="w-5 h-5 text-warmblue-600 dark:text-sky-400"></i>
+              My Journey &amp; Career Goal
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              I'm <strong>Khondker Sadman Hossain</strong>, based in Bashundhara R/A, Dhaka, Bangladesh. I am pursuing a BSc in Computer Science and Engineering at <strong>American International University-Bangladesh (AIUB)</strong> with a major focus on <strong>Computer Networks</strong> and a minor in <strong>Data Science</strong>.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Alongside software development and academic research in deep learning and sustainable development, I thrive in collaborative environments—organizing university-level events, performing on stage, and mentoring peers. My long-term ambition is to grow into a skilled <strong>Network Engineer</strong>, designing reliable, secure, and scalable network infrastructures.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-warmblue-50 dark:bg-slate-900/70 border border-warmblue-100 dark:border-slate-700">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Location</p>
+                <p class="text-sm font-bold text-slate-800 dark:text-white">Dhaka, BD</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-warmblue-50 dark:bg-slate-900/70 border border-warmblue-100 dark:border-slate-700">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Graduation</p>
+                <p class="text-sm font-bold text-slate-800 dark:text-white">Fall 2027</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 col-span-2 sm:col-span-1">
+                <p class="text-xs text-amber-700 dark:text-amber-300">Goal</p>
+                <p class="text-sm font-bold text-amber-900 dark:text-amber-200">Network Engineer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Timeline -->
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-5">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-warmblue-600 dark:text-sky-400"></i>
+              Education
+            </h3>
+            <div class="relative pl-6 border-l-2 border-warmblue-200 dark:border-slate-700 space-y-6">
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-warmblue-600 ring-4 ring-white dark:ring-slate-800"></span>
+                <p class="text-xs font-semibold text-warmblue-600 dark:text-sky-400">Jan 2024 – Fall 2027 (Expected)</p>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">American International University-Bangladesh (AIUB)</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">BSc in Computer Science &amp; Engineering</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-800"></span>
+                <p class="text-xs font-semibold text-amber-600 dark:text-amber-400">HSC Batch 2022</p>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Nawab Siraj-Ud-Dowla Govt. College, Natore</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Higher Secondary Certificate (Science)</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-800"></span>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">SSC Batch 2020</p>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Natore Govt. Boys' High School, Natore</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Secondary School Certificate (Science)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-warmblue-600 dark:text-sky-400">Capabilities</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Skills &amp; Competencies</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Technical & Networking Skills -->
+          <div class="section-card p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-warmblue-100 dark:bg-sky-900/40 text-warmblue-600 dark:text-sky-400 flex items-center justify-center">
+                <i data-lucide="network" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Technical &amp; Networking</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Programming &amp; Network Foundations</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700/40 text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="router" class="w-4 h-4"></i> CCNA
+              </span>
+              <span class="px-4 py-2 rounded-xl bg-warmblue-50 dark:bg-slate-900 text-warmblue-800 dark:text-sky-300 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold">JavaScript</span>
+              <span class="px-4 py-2 rounded-xl bg-warmblue-50 dark:bg-slate-900 text-warmblue-800 dark:text-sky-300 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold">PHP</span>
+              <span class="px-4 py-2 rounded-xl bg-warmblue-50 dark:bg-slate-900 text-warmblue-800 dark:text-sky-300 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold">Python</span>
+              <span class="px-4 py-2 rounded-xl bg-warmblue-50 dark:bg-slate-900 text-warmblue-800 dark:text-sky-300 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold">C#</span>
+              <span class="px-4 py-2 rounded-xl bg-warmblue-50 dark:bg-slate-900 text-warmblue-800 dark:text-sky-300 border border-warmblue-200 dark:border-slate-700 text-sm font-semibold">C++</span>
+            </div>
+          </div>
+
+          <!-- Soft Skills & Leadership -->
+          <div class="section-card p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Leadership &amp; Soft Skills</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Events, Stage &amp; Team Collaboration</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold">Public Speaking</span>
+              <span class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold">Event Management</span>
+              <span class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold">Event Organization</span>
+              <span class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold">Teamwork</span>
+              <span class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold">Communication</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS & RESEARCH SECTION -->
+    <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 bg-white/60 dark:bg-slate-900/40 border-y border-warmblue-100 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-warmblue-600 dark:text-sky-400">Selected Work</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Projects &amp; Conference Research</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1: 2D Urban Area Simulation -->
+          <article class="section-card flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-4">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-warmblue-100 dark:bg-sky-900/40 text-warmblue-600 dark:text-sky-400 flex items-center justify-center">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">2D Urban Area Simulation</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                An interactive 2D computer graphics simulation modeling an urban environment with buildings, roads, and animated elements built for structured scene rendering.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-warmblue-50 dark:bg-slate-900 text-xs font-semibold text-warmblue-700 dark:text-sky-300">C++</span>
+                <span class="px-2.5 py-1 rounded-lg bg-warmblue-50 dark:bg-slate-900 text-xs font-semibold text-warmblue-700 dark:text-sky-300">Computer Graphics</span>
+              </div>
+            </div>
+            <a href="https://github.com/SADMAN21x/2D-Urban-Area-Simulation" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-warmblue-600 dark:text-sky-400 hover:underline pt-2">
+              View on GitHub <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Project 2: Calculus-Quest -->
+          <article class="section-card flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-4">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-warmblue-100 dark:bg-sky-900/40 text-warmblue-600 dark:text-sky-400 flex items-center justify-center">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Calculus-Quest</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A collaborative MVC-based web application featuring session management, PHP validation, AJAX/JSON dynamic checks, and interactive learning modules.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-warmblue-50 dark:bg-slate-900 text-xs font-semibold text-warmblue-700 dark:text-sky-300">PHP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-warmblue-50 dark:bg-slate-900 text-xs font-semibold text-warmblue-700 dark:text-sky-300">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-lg bg-warmblue-50 dark:bg-slate-900 text-xs font-semibold text-warmblue-700 dark:text-sky-300">MVC</span>
+              </div>
+            </div>
+            <a href="https://github.com/SADMAN21x/Calculus-Quest" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-warmblue-600 dark:text-sky-400 hover:underline pt-2">
+              View on GitHub <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Research Paper: UIU-ICSD 2026 -->
+          <article class="section-card flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-amber-200/80 dark:border-amber-800/50 shadow-sm space-y-4">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">UIU-ICSD 2026 Conference Paper</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Presented <em>“Climate Variability and Crop Yield Dynamics in Bangladesh: An Empirical Analysis Using Secondary Data”</em> at the 8th International Conference on Sustainable Development (11–12 April 2026).
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-xs font-semibold text-amber-700 dark:text-amber-300">Research</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-xs font-semibold text-amber-700 dark:text-amber-300">Data Analysis</span>
+              </div>
+            </div>
+            <a href="https://lnkd.in/p/ePC-67b2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-300 hover:underline pt-2">
+              Read on LinkedIn <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE & VOLUNTEERING SECTION -->
+    <section id="experience" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-warmblue-600 dark:text-sky-400">Involvement</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Experience &amp; Volunteering</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Real Experience -->
+          <div class="section-card p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-3 md:col-span-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-warmblue-100 dark:bg-sky-900/40 text-warmblue-700 dark:text-sky-300 text-xs font-bold mb-2">Research Experience</span>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Research Trainee — Arché Intelligence Lab</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Part-time • Remote • Dhaka, Bangladesh</p>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">May 2026 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Building research foundations through guided projects and mentorship. Research interests include Brain Tumor Classification, Medical Image Analysis, and Deep Learning.
+            </p>
+          </div>
+
+          <!-- Volunteering: AIUB English Club -->
+          <div class="section-card p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Volunteer &amp; Stage Performer</h3>
+                <p class="text-sm font-medium text-warmblue-600 dark:text-sky-400">AIUB English Club</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Dec 2024 – Dec 2026</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Actively involved in organizing and performing at club events including <em>"Ignite: The Voice of Change"</em> and the <em>"LinkedIn Profile Optimization Workshop"</em>.
+            </p>
+            <a href="https://lnkd.in/p/enXVfQcG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-warmblue-600 dark:text-sky-400 hover:underline">
+              Event Post on LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Volunteering: AIUB Drama Club -->
+          <div class="section-card p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Organizer</h3>
+                <p class="text-sm font-medium text-warmblue-600 dark:text-sky-400">AIUB Drama Club</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Jun 2025 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Actively involved in organizing and supporting events including <em>ADC National Drama Fiesta 2025</em> and the <em>Voice &amp; Speech Workshop</em>.
+            </p>
+            <a href="https://lnkd.in/p/dw_zB5Wx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-warmblue-600 dark:text-sky-400 hover:underline">
+              Event Post on LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Volunteering: AIUB eSports Club -->
+          <div class="section-card p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Organizer</h3>
+                <p class="text-sm font-medium text-warmblue-600 dark:text-sky-400">AIUB eSports Club</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Dec 2025 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Involved in organizing workshops, coordinating logistics, and supporting club activities.
+            </p>
+          </div>
+
+          <!-- Volunteering: AIUB Solution -->
+          <div class="section-card p-6 rounded-3xl bg-white dark:bg-slate-800/80 border border-warmblue-100 dark:border-slate-700 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Student Volunteer</h3>
+                <p class="text-sm font-medium text-warmblue-600 dark:text-sky-400">AIUB SOLUTION</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Dec 2024 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Served as a math instructor and CS course note provider to help fellow students, alongside student engagement initiatives like the Efootball Tournament 2025.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATES & CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 bg-white/60 dark:bg-slate-900/40 border-t border-warmblue-100 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto space-y-14">
+        <!-- Certificates -->
+        <div class="space-y-8">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-warmblue-600 dark:text-sky-400">Recognition</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Certificates</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Click any certificate to view it full screen.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Cert 1: UIU-ICSD 2026 -->
+            <button onclick="openLightbox('assets/cert-uiu-icsd-2026.jpg', 'Certificate of Presentation — 8th UIU-ICSD 2026')" class="section-card text-left group rounded-3xl overflow-hidden bg-white dark:bg-slate-800 border border-warmblue-100 dark:border-slate-700 shadow-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-warmblue-50 dark:bg-slate-900">
+                <img src="assets/cert-uiu-icsd-2026.jpg" alt="UIU-ICSD 2026 Conference Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </div>
+              <div class="p-5 space-y-1">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">8th UIU-ICSD 2026</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Certificate of Presentation • United International University</p>
+              </div>
+            </button>
+
+            <!-- Cert 2: Cisco IT Essentials -->
+            <button onclick="openLightbox('assets/cert-cisco.jpg', 'IT Essentials: PC Hardware and Software — Cisco Networking Academy')" class="section-card text-left group rounded-3xl overflow-hidden bg-white dark:bg-slate-800 border border-warmblue-100 dark:border-slate-700 shadow-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-warmblue-50 dark:bg-slate-900">
+                <img src="assets/cert-cisco.jpg" alt="Cisco IT Essentials Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </div>
+              <div class="p-5 space-y-1">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cisco IT Essentials</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">PC Hardware &amp; Software • Issued May 2024</p>
+              </div>
+            </button>
+
+            <!-- Cert 3: AIUB English Club IGNITE -->
+            <button onclick="openLightbox('assets/cert-ignite.jpg', 'IGNITE: The Voice of Change — AIUB English Club')" class="section-card text-left group rounded-3xl overflow-hidden bg-white dark:bg-slate-800 border border-warmblue-100 dark:border-slate-700 shadow-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-warmblue-50 dark:bg-slate-900">
+                <img src="assets/cert-ignite.jpg" alt="AIUB English Club IGNITE Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              </div>
+              <div class="p-5 space-y-1">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">IGNITE: The Voice of Change</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Volunteer &amp; Performer • AIUB English Club</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-warmblue-600 to-warmblue-800 dark:from-slate-800 dark:to-slate-900 text-white shadow-lg border border-warmblue-500/30 dark:border-slate-700">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold">Let's Connect!</h2>
+              <p class="text-sm sm:text-base text-warmblue-100 dark:text-slate-300 leading-relaxed">
+                Feel free to reach out for networking opportunities, academic collaborations, research discussions, or event coordination.
+              </p>
+            </div>
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+              <a href="mailto:sadman21x@gmail.com" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 transition backdrop-blur-sm">
+                <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate font-medium">sadman21x@gmail.com</span>
+              </a>
+              <a href="tel:+8801601875506" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 transition backdrop-blur-sm">
+                <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
+                <span class="font-medium">01601875506</span>
+              </a>
+              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                <span class="font-medium">Dhaka, Bangladesh</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="https://github.com/SADMAN21x" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-white text-warmblue-800 hover:bg-warmblue-50 font-bold transition">
+                  <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/khondker-sadman-hossain-3769721ab" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold transition">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-warmblue-100 dark:border-slate-800">
+    &copy; <span id="year"></span> Khondker Sadman Hossain. Built for GitHub Pages.
+  </footer>
+
+  <!-- Lightbox Modal for Certificates -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700/40">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+        <p id="lightboxCaption" class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate pr-4"></p>
+        <button onclick="closeLightbox()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-100 dark:bg-slate-950 flex items-center justify-center max-h-[78vh] overflow-auto">
+        <img id="lightboxImg" src="" alt="Certificate Preview" class="max-h-[78vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle (with localStorage persistence)
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Scroll-Spy for Always-Visible Navbar
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            const isActive = link.getAttribute('data-section') === id;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+              link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Lightbox Functions
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
